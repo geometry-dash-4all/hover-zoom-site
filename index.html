@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hover Zoom+: Media Lightbox — Full-Res Safari Photo &amp; Video Preview</title>
+  <meta name="description" content="Preview full-resolution photos, GIFs, and HTML5 MP4/WebM videos right in Safari on hover or tap without opening new tabs. Smart HD URL upgrading &amp; Shadow DOM lightbox." />
+  <link rel="canonical" href="https://geometry-dash-4all.github.io/hover-zoom-site/" />
+  <meta property="og:title" content="Hover Zoom+: Media Lightbox for Safari" />
+  <meta property="og:description" content="Instant mouse-hover &amp; 1-tap full-resolution photo, GIF &amp; MP4 previews in Safari on Mac, iPhone, and iPad—100% on-device." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://geometry-dash-4all.github.io/hover-zoom-site/" />
+  <meta property="og:image" content="https://geometry-dash-4all.github.io/hover-zoom-site/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hover Zoom+: Media Lightbox for Safari" />
+  <meta name="twitter:image" content="https://geometry-dash-4all.github.io/hover-zoom-site/og-image.png" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Hover Zoom+: Media Lightbox",
+    "operatingSystem": "macOS, iOS, iPadOS",
+    "applicationCategory": "UtilitiesApplication",
+    "softwareVersion": "1.0.0",
+    "url": "https://geometry-dash-4all.github.io/hover-zoom-site/",
+    "image": "https://geometry-dash-4all.github.io/hover-zoom-site/og-image.png",
+    "description": "100% on-device Safari Web Extension and native SwiftUI Media Lightbox Studio app for instant hover and touch full-resolution photo, GIF, and MP4 previews."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does Hover Zoom+ find higher-resolution images from thumbnails?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hover Zoom+ inspects srcset pixel descriptors, picture sources, lazy attributes like data-zoom-image and data-src, direct enclosing media links, Wikimedia Commons /thumb/ paths, and CDN size query parameters or suffixes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does Hover Zoom+ work on iPhone and iPad touchscreens?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On iPhone and iPad, Hover Zoom+ displays a crisp 1-Tap HD Zoom pill badge near zoomable thumbnails—tap it to inspect the full-resolution photo or video inside a viewport-safe Shadow DOM lightbox."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Hover Zoom+ collect or upload browsing data?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Never. All URL resolution, Shadow DOM rendering, gallery browsing, and per-site rules execute 100% on-device with Data Not Collected privacy."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="nav-brand" href="index.html">
+        <img src="icon.png" alt="Hover Zoom+ icon" />
+        <span>Hover Zoom+</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#live-demo">Live Demo</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="pill">v1.0.0 • Safari Web Extension • Mac, iPhone &amp; iPad</div>
+      <h1>Full-Res Photo, GIF &amp; MP4 Previews on Hover in Safari</h1>
+      <p class="lead">
+        Stop opening dozens of tabs to inspect tiny thumbnails. Hover Zoom+ upgrades image and video URLs to full resolution and floats a crisp, viewport-clamped Shadow DOM lightbox right over any Safari page.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="support.html#install">Set Up in Safari</a>
+        <a class="btn secondary" href="#live-demo">Try Interactive Upgrader &amp; Lightbox</a>
+      </div>
+      <div class="trust-bar">
+        <span>✓ 100% On-Device Processing</span>
+        <span>✓ Data Not Collected</span>
+        <span>✓ Mac, iPhone &amp; iPad Safari</span>
+        <span>✓ 8 Languages Localized</span>
+      </div>
+    </section>
+
+    <section class="showcase-grid" aria-label="App and Extension Screenshots">
+      <figure class="card showcase-figure">
+        <img src="assets/preview-1.jpg" alt="Hover Zoom+ Shadow DOM full-resolution lightbox over a webpage in Safari" loading="lazy" />
+        <figcaption>Tactile Shadow DOM Lightbox: Instant Full-Res Preview with Resolution HUD</figcaption>
+      </figure>
+      <figure class="card showcase-figure">
+        <img src="assets/preview-2.jpg" alt="Hover Zoom+ Dark Mode Zoom, Rules, and Gallery Safari popup" loading="lazy" />
+        <figcaption>3-Tab Safari Popover: Hover Delay, Built-In HD Rules &amp; Interactive Gallery</figcaption>
+      </figure>
+      <figure class="card showcase-figure">
+        <img src="assets/preview-3.jpg" alt="Hover Zoom Plus Native SwiftUI Media Lightbox Studio Companion App" loading="lazy" />
+        <figcaption>Native Media Lightbox Studio App: 1×–4× Pan/Zoom, 90° Rotate &amp; CDN Rules</figcaption>
+      </figure>
+    </section>
+
+    <div id="features" class="section-head">
+      <h2>Built for Effortless Media Inspection in Safari</h2>
+      <p>Fast, tactile, zero-tracking hover zoom and gallery tools engineered natively for macOS, iOS, and iPadOS.</p>
+    </div>
+
+    <section class="grid-3">
+      <article class="card">
+        <div class="card-icon">⊕</div>
+        <h3>Smart Full-Res URL Resolver</h3>
+        <p>Automatically resolves <code>srcset</code> highest descriptors, <code>&lt;picture&gt;</code> sources, lazy attributes, direct media links, Wikimedia <code>/thumb/</code> paths, and CDN size parameters.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">▣</div>
+        <h3>Viewport-Safe Shadow DOM</h3>
+        <p>Computes natural aspect-fit dimensions near your pointer with a strict 16px viewport margin so previews never clip offscreen or clash with site CSS.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">↻</div>
+        <h3>1×–4× Zoom, Rotate &amp; Shortcuts</h3>
+        <p>Scroll or click to magnify up to <code>4×</code>, rotate <code>90°</code> with <code>R</code>, step gallery items with <code>←</code>/<code>→</code>, copy full-res URL with <code>C</code>, or save original with <code>S</code>.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">▶</div>
+        <h3>HTML5 Video &amp; GIF Support</h3>
+        <p>Preview animated GIFs, <code>.mp4</code>, and <code>.webm</code> clips with smooth muted loop playback and instant video dimension detection.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">◎</div>
+        <h3>1-Tap Touch Pill on iPhone &amp; iPad</h3>
+        <p>Touch devices surface a clean floating <strong>HD Zoom</strong> pill on thumbnails—tap once to open the full-resolution lightbox without leaving the page.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">◫</div>
+        <h3>Native Lightbox Studio App</h3>
+        <p>Universal SwiftUI Companion App with offline sample high-res cards, pan/zoom &amp; rotation, custom CDN rule <code>.json</code> export/import, and per-site allowlist.</p>
+      </article>
+    </section>
+
+    <section id="live-demo" class="tool-box">
+      <div class="tool-head">
+        <div>
+          <h2>Interactive Thumbnail-to-Full-Res URL Upgrader &amp; Live Lightbox Demo</h2>
+          <p style="margin:0;color:var(--muted);">Test how Hover Zoom+ upgrades thumbnail URLs to full-resolution originals, and hover or tap any sample card to preview the tactile lightbox.</p>
+        </div>
+        <a class="btn secondary sm" href="support.html#install">Safari Setup Guide →</a>
+      </div>
+
+      <div class="tool-split">
+        <div class="tool-panel">
+          <h3>1. Thumbnail-to-HD URL Upgrader</h3>
+          <div class="tool-field">
+            <label for="urlDemoInput">Thumbnail URL</label>
+            <input type="text" id="urlDemoInput" value="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Yosemite.jpg/320px-Yosemite.jpg" spellcheck="false" />
+          </div>
+          <div class="preset-row">
+            <button type="button" class="chip-btn" id="btnPresetWiki">Wikimedia /thumb/</button>
+            <button type="button" class="chip-btn" id="btnPresetCdn">CDN ?w=320</button>
+            <button type="button" class="chip-btn" id="btnPresetWp">WordPress -300x200</button>
+          </div>
+          <div class="tool-field">
+            <label>Resolved Full-Res URL (<span id="urlRuleBadge" class="tone-good">Wikimedia Commons HD</span>)</label>
+            <div class="tool-out" id="urlDemoOutput">https://upload.wikimedia.org/wikipedia/commons/a/ab/Yosemite.jpg</div>
+          </div>
+        </div>
+
+        <div class="tool-panel">
+          <h3>2. Live Hover &amp; Tap Lightbox Preview</h3>
+          <div class="demo-thumbs">
+            <button type="button" class="demo-thumb-card" data-title="Alpine Dawn Ridge" data-res="3840 × 2160 · JPG" data-scale="4.2× HD" data-bg="#312e81">
+              <div class="demo-thumb-art" style="background:#4338ca;">320px</div>
+              <div class="demo-thumb-meta">Alpine Ridge</div>
+              <div class="demo-thumb-sub">Hover / Tap</div>
+            </button>
+            <button type="button" class="demo-thumb-card" data-title="Iris Prism Studio" data-res="2880 × 1800 · PNG" data-scale="3.0× HD" data-bg="#4f46e5">
+              <div class="demo-thumb-art" style="background:#4f46e5;">?w=320</div>
+              <div class="demo-thumb-meta">Iris Prism</div>
+              <div class="demo-thumb-sub">Hover / Tap</div>
+            </button>
+            <button type="button" class="demo-thumb-card" data-title="Coastal Horizon Loop" data-res="1920 × 1080 · MP4" data-scale="2.8× HD" data-bg="#1e1b4b">
+              <div class="demo-thumb-art" style="background:#1e1b4b;">MP4</div>
+              <div class="demo-thumb-meta">Coastal Loop</div>
+              <div class="demo-thumb-sub">Hover / Tap</div>
+            </button>
+          </div>
+
+          <div class="demo-lightbox-preview" id="demoLightboxBox">
+            <div class="demo-lb-stage" id="demoLbStage">
+              <strong id="demoLbTitle" style="font-size:18px;">Alpine Dawn Ridge</strong>
+              <span id="demoLbSub" style="font-size:12.5px;opacity:0.86;">Full-Resolution Lightbox Preview</span>
+            </div>
+            <div class="demo-lb-hud">
+              <span class="demo-lb-pill" id="demoLbRes">3840 × 2160 · JPG</span>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="chip-btn" id="btnDemoRotate">Rotate 90°</button>
+                <button type="button" class="chip-btn" id="btnDemoZoom">1×</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <section class="faq-grid">
+      <div class="card">
+        <h3>Which media formats are supported?</h3>
+        <p>Hover Zoom+ previews JPG, PNG, WebP, AVIF, GIF, SVG, and HTML5 MP4 / WebM videos inside an isolated Shadow DOM card.</p>
+      </div>
+      <div class="card">
+        <h3>Can I disable Hover Zoom+ on specific sites?</h3>
+        <p>Yes. Toggle <strong>Enable on current site</strong> in the <code>Rules</code> tab, right-click and choose <strong>Toggle Hover Zoom+ on This Site</strong>, or manage domains in the native Studio app.</p>
+      </div>
+      <div class="card">
+        <h3>Are custom CDN rules supported?</h3>
+        <p>Yes. Test thumbnail URLs in the popup or add custom regex rules in the native <strong>Media Lightbox Studio</strong> app with <code>.json</code> export and import.</p>
+      </div>
+    </section>
+
+    <footer class="site">
+      <div>
+        <a href="index.html">Home</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+      <div>© 2026 Hover Zoom+: Media Lightbox.</div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const inputEl = document.getElementById('urlDemoInput');
+      const outEl = document.getElementById('urlDemoOutput');
+      const badgeEl = document.getElementById('urlRuleBadge');
+
+      function upgradeDemoUrl(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return { url: 'Enter a URL above', rule: 'Idle' };
+        try {
+          const u = new URL(s);
+          if (/(?:wikimedia|wikipedia)\.org$/i.test(u.hostname) && u.pathname.includes('/thumb/')) {
+            const idx = u.pathname.indexOf('/thumb/');
+            const prefix = u.pathname.slice(0, idx);
+            const rest = u.pathname.slice(idx + 7).split('/').filter(Boolean);
+            if (rest.length >= 2 && /^\d+px-/i.test(rest[rest.length - 1])) {
+              u.pathname = prefix + '/' + rest.slice(0, -1).join('/');
+              return { url: u.href, rule: 'Wikimedia Commons HD' };
+            }
+          }
+          let rule = 'Original Source';
+          ['w', 'width', 'h', 'height', 'resize'].forEach((p) => {
+            if (u.searchParams.has(p)) {
+              u.searchParams.delete(p);
+              rule = 'CDN Query Stripped';
+            }
+          });
+          const nextPath = u.pathname
+            .replace(/-\d{2,4}x\d{2,4}(?=\.(?:jpe?g|png|webp|avif)$)/i, '')
+            .replace(/(?:_thumb|_small|_medium)(?=\.(?:jpe?g|png|webp|avif)$)/i, '');
+          if (nextPath !== u.pathname) {
+            u.pathname = nextPath;
+            rule = 'Dimension Suffix Stripped';
+          }
+          return { url: u.href, rule };
+        } catch {
+          return { url: s, rule: 'Invalid URL' };
+        }
+      }
+
+      function renderUrlUpgrade() {
+        const res = upgradeDemoUrl(inputEl.value);
+        outEl.textContent = res.url;
+        badgeEl.textContent = res.rule;
+      }
+
+      inputEl.addEventListener('input', renderUrlUpgrade);
+      document.getElementById('btnPresetWiki').addEventListener('click', () => {
+        inputEl.value = 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Yosemite.jpg/320px-Yosemite.jpg';
+        renderUrlUpgrade();
+      });
+      document.getElementById('btnPresetCdn').addEventListener('click', () => {
+        inputEl.value = 'https://images.gallery.local/photos/horizon.jpg?w=320&fit=crop';
+        renderUrlUpgrade();
+      });
+      document.getElementById('btnPresetWp').addEventListener('click', () => {
+        inputEl.value = 'https://editorial.studio.local/uploads/mountain-sunset-300x200.jpg';
+        renderUrlUpgrade();
+      });
+
+      let demoRot = 0;
+      let demoZoom = 1;
+      const stage = document.getElementById('demoLbStage');
+      const titleEl = document.getElementById('demoLbTitle');
+      const resEl = document.getElementById('demoLbRes');
+      const zoomBtn = document.getElementById('btnDemoZoom');
+
+      function updateStageTransform() {
+        stage.style.transform = `rotate(${demoRot}deg) scale(${demoZoom > 1 ? 1.18 : 1})`;
+        zoomBtn.textContent = `${demoZoom}×`;
+      }
+
+      document.querySelectorAll('.demo-thumb-card').forEach((card) => {
+        const activate = () => {
+          titleEl.textContent = card.getAttribute('data-title');
+          resEl.textContent = `${card.getAttribute('data-res')} · ${card.getAttribute('data-scale')}`;
+          stage.style.background = card.getAttribute('data-bg');
+          demoRot = 0;
+          demoZoom = 1;
+          updateStageTransform();
+        };
+        card.addEventListener('mouseenter', activate);
+        card.addEventListener('click', activate);
+      });
+
+      document.getElementById('btnDemoRotate').addEventListener('click', () => {
+        demoRot = (demoRot + 90) % 360;
+        updateStageTransform();
+      });
+      zoomBtn.addEventListener('click', () => {
+        demoZoom = demoZoom >= 3 ? 1 : demoZoom + 1;
+        updateStageTransform();
+      });
+
+      renderUrlUpgrade();
+    })();
+  </script>
+</body>
+</html>
